@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de movimento · GSAP</title>
+<style>
+:root{color-scheme:dark;--bg:#10151c;--panel:#19232e;--ink:#f4f1e9;--muted:#a8b5c4;--accent:#b8f36d;--line:#354351}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:48px 22px 72px}header{padding:32px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(2.6rem,7vw,5.7rem);line-height:1.02;letter-spacing:-.065em;margin:12px 0 18px;max-width:850px}
+h2{font-size:1.35rem;letter-spacing:-.025em;margin:0 0 5px}p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:26px 0}
+article,.scroll-demo{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px;overflow:hidden}
+.stage{height:170px;display:flex;align-items:center;justify-content:center;background:#111b25;border-radius:12px;margin-bottom:18px;overflow:hidden;position:relative}
+button{border:1px solid var(--line);background:#263544;color:var(--ink);padding:9px 15px;border-radius:9px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.controls label{color:var(--muted);font-size:.9rem}
+article button{margin-top:14px}.word{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:750;letter-spacing:-.06em;color:var(--accent)}
+.letters{display:inline-block}.cards{display:flex;gap:8px}.mini{width:48px;height:72px;border-radius:8px;background:linear-gradient(145deg,#b8f36d,#58a9a2)}
+.tiles{width:78%;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tiles i{height:48px;background:#78b9ec;border-radius:7px}.tiles.expanded{grid-template-columns:1fr 2fr}
+svg{width:80%;height:130px;overflow:visible}.scroll-demo{margin-top:20px}.track{height:14px;background:#111b25;border-radius:10px;margin:20px 0;overflow:hidden}.bar{height:100%;background:var(--accent);transform-origin:left}
+code{color:var(--accent)}footer{margin-top:26px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">GSAP · laboratório interativo</div>
+<h1>Movimento com intenção.</h1>
+<p>Experimente seis técnicas e observe o ritmo, a trajetória e a resposta de cada cena.</p>
+<div class="controls"><label><input type="checkbox" id="reduce"> Reduzir movimento</label><span id="status" role="status"></span></div>
+</header>
+<div class="grid">
+<article><div class="stage"><div class="cards"><i class="mini"></i><i class="mini"></i><i class="mini"></i><i class="mini"></i></div></div><h2>01 · Entrada em sequência</h2><p>Timeline e stagger criam ritmo entre elementos.</p><button data-effect="intro">Reproduzir</button></article>
+<article><div class="stage"><span class="word" id="headline">Movimento</span></div><h2>02 · Texto</h2><p>SplitText revela caracteres em sequência.</p><button data-effect="text">Reproduzir</button></article>
+<article><div class="stage"><svg viewBox="0 0 220 120" aria-label="Linha curva decorativa" role="img"><path id="draw" d="M12 90 Q60 10 110 65 T208 25" fill="none" stroke="#b8f36d" stroke-width="5" stroke-linecap="round"/></svg></div><h2>03 · Desenho SVG</h2><p>DrawSVG revela o contorno de um caminho.</p><button data-effect="draw">Reproduzir</button></article>
+<article><div class="stage"><svg viewBox="0 0 220 120" aria-hidden="true"><path id="shape" fill="#78b9ec" d="M110 12 L164 42 L164 88 L110 108 L56 88 L56 42 Z"/><path id="target" fill="none" d="M110 12 L199 60 L165 108 L55 108 L21 60 L110 12 Z" visibility="hidden"/></svg></div><h2>04 · Transformação</h2><p>MorphSVG interpola duas formas.</p><button data-effect="morph">Alternar forma</button></article>
+<article><div class="stage"><svg viewBox="0 0 220 120" aria-hidden="true"><path id="route" d="M15 95 C55 -15 140 145 205 25" fill="none" stroke="#526577" stroke-width="2" stroke-dasharray="4 4"/><circle id="dot" cx="15" cy="95" r="7" fill="#b8f36d"/></svg></div><h2>05 · Trajetória</h2><p>MotionPath conduz o ponto ao longo da curva.</p><button data-effect="path">Reproduzir</button></article>
+<article><div class="stage"><div class="tiles"><i></i><i></i><i></i><i></i></div></div><h2>06 · Layout</h2><p>Flip anima a mudança de distribuição.</p><button data-effect="flip">Alternar layout</button></article>
+</div>
+<section class="scroll-demo"><div class="eyebrow">ScrollTrigger</div><h2>Progresso por rolagem</h2><p>Ao rolar a página, a barra acompanha a posição da seção na janela.</p><div class="track"><div class="bar"></div></div></section>
+<footer>Exemplos com GSAP 3.13.0. A galeria carrega os plugins pelo CDN e precisa de internet. Se o carregamento falhar, os elementos permanecem visíveis.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script>
+const statusEl = document.querySelector("#status");
+const reduce = document.querySelector("#reduce");
+const media = matchMedia("(prefers-reduced-motion: reduce)");
+const buttons = [...document.querySelectorAll("[data-effect]")];
+reduce.checked = media.matches;
+const plugins = ["ScrollTrigger","SplitText","DrawSVGPlugin","MorphSVGPlugin","MotionPathPlugin","Flip"];
+if (!window.gsap || plugins.some(name => !window[name])) {
+  statusEl.textContent = "Não foi possível carregar o GSAP. Verifique a conexão.";
+  buttons.forEach(b => b.disabled = true);
+} else {
+  gsap.registerPlugin(...plugins.map(name => window[name]));
+  let active = new Map(), split = null, scroll = null, morphTween = null;
+  let alternate = false;
+  const shape = document.querySelector("#shape");
+  const original = shape.getAttribute("d");
+  function stopAll() {
+    active.forEach(t => t.revert());
+    active.clear();
+    if (morphTween) { morphTween.kill(); morphTween = null; }
+    if (split) { split.revert(); split = null; }
+    if (scroll) { scroll.revert(); scroll = null; }
+  }
+  function configure() {
+    stopAll();
+    statusEl.textContent = reduce.checked ? "Movimento reduzido ativo." : "Movimento ativo.";
+    if (!reduce.checked) {
+      split = SplitText.create("#headline", {type:"chars"});
+      scroll = gsap.fromTo(".bar", {scaleX:0}, {
+        scaleX:1, ease:"none",
+        scrollTrigger:{trigger:".scroll-demo",start:"top bottom",end:"bottom top",scrub:true}
+      });
+    } else gsap.set(".bar",{scaleX:1});
+  }
+  function play(key) {
+    if (key === "morph") {
+      alternate = !alternate;
+      if (morphTween) morphTween.kill();
+      morphTween = gsap.to(shape,{morphSVG:alternate ? "#target" : original,
+        duration:reduce.checked ? 0 : 1,ease:"power2.inOut"});
+      return;
+    }
+    if (key === "flip") {
+      const grid = document.querySelector(".tiles");
+      const old = active.get(key);
+      if (old) old.progress(1).kill();
+      const state = Flip.getState(grid.querySelectorAll("i"));
+      grid.classList.toggle("expanded");
+      if (!reduce.checked) active.set(key,Flip.from(state,{duration:0.65,ease:"power2.inOut"}));
+      return;
+    }
+    if (reduce.checked) return;
+    const old = active.get(key);
+    if (old) old.revert();
+    let animation;
+    if (key === "intro") {
+      animation = gsap.timeline().from(".mini",{y:28,opacity:0,duration:0.55,stagger:0.1,ease:"power2.out"});
+    } else if (key === "text") {
+      animation = gsap.from(split.chars,{y:22,opacity:0,duration:0.55,stagger:0.035,ease:"power3.out"});
+    } else if (key === "draw") {
+      animation = gsap.fromTo("#draw",{drawSVG:"0%"},{drawSVG:"100%",duration:1.4,ease:"power1.inOut"});
+    } else if (key === "path") {
+      animation = gsap.to("#dot",{duration:1.6,ease:"power1.inOut",
+        motionPath:{path:"#route",align:"#route",alignOrigin:[0.5,0.5]}});
+    }
+    if (animation) active.set(key,animation);
+  }
+  buttons.forEach(b => b.addEventListener("click",() => play(b.dataset.effect)));
+  reduce.addEventListener("change",configure);
+  media.addEventListener("change",e => {reduce.checked=e.matches;configure();});
+  configure();
+}
+</script>
+</body>
+</html>
