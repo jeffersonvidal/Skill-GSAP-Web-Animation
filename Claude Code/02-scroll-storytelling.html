@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Travessia do Espinhaço | Roteiro fictício</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #DCE5DA; --pine: #12352F; --gold: #E3A91F; --moss: #5E7F6B; --sky: #BFD6DC;
+    --display: "Young Serif", Georgia, serif;
+    --body: "Instrument Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--sage); color: var(--pine); font: 400 1.0625rem/1.55 var(--body); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+
+  /* 1. Intro */
+  .intro { min-height: 100svh; display: grid; align-content: end; padding: clamp(1.5rem, 5vw, 4rem); }
+  .intro h1 { font-size: clamp(3rem, 10vw, 9.5rem); line-height: 0.95; max-width: 11ch; }
+  .intro p { max-width: 40ch; margin-top: 1.5rem; }
+  .hint { margin-top: 2.5rem; font-size: .9rem; display: flex; align-items: center; gap: .75rem; }
+  .hint i { display: block; width: 3rem; height: 2px; background: var(--pine); transform-origin: left; }
+
+  /* 2. Pinned route */
+  .route { height: 100svh; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 2rem; align-items: center;
+           padding: 0 clamp(1.5rem, 5vw, 4rem); background: linear-gradient(180deg, var(--sky), var(--sage)); }
+  .stages { position: relative; height: 16rem; }
+  .stage { position: absolute; inset: 0 auto auto 0; }  /* initial hidden state is applied by GSAP fromTo (immediateRender) */
+  .stage h2 { font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1; }
+  .stage p { margin-top: .9rem; max-width: 34ch; }
+  .altimeter { margin-top: 2rem; font-variant-numeric: tabular-nums; }
+  .altimeter b { font: 400 clamp(2.4rem, 5vw, 4.4rem)/1 var(--display); }
+  .map { width: 100%; height: auto; max-height: 80svh; overflow: visible; }
+  .map .base { stroke: var(--moss); stroke-opacity: .35; stroke-width: 6; fill: none; stroke-linecap: round; stroke-dasharray: 2 14; }
+  .map .draw { stroke: var(--pine); stroke-width: 6; fill: none; stroke-linecap: round; }
+  .map .dot { fill: var(--gold); stroke: var(--pine); stroke-width: 4; }
+
+  /* 3. Horizontal panels */
+  .hx { height: 100svh; overflow: hidden; background: var(--pine); color: var(--sage); display: flex; align-items: center; }
+  .hx-track { display: flex; gap: clamp(1.5rem, 4vw, 4rem); padding: 0 8vw; will-change: transform; }
+  .panel { flex: 0 0 min(78vw, 880px); display: grid; gap: 1.25rem; }
+  .panel-art { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: var(--moss); }
+  .panel-art i { position: absolute; inset: 0 -15% 0 -15%; }  /* wider than the frame so it can drift */
+  .panel h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+  .a1 i { background: linear-gradient(160deg, #E3A91F 0 30%, #5E7F6B 30% 62%, #1d4a3f 62%); }
+  .a2 i { background: radial-gradient(circle at 70% 30%, #E3A91F 0 9%, transparent 10%), linear-gradient(180deg, #BFD6DC, #5E7F6B); }
+  .a3 i { background: repeating-linear-gradient(115deg, #2c6a5a 0 40px, #5E7F6B 40px 80px); }
+  .a4 i { background: linear-gradient(200deg, #BFD6DC 0 40%, #E3A91F 40% 46%, #12352F 46%); }
+
+  .outro { min-height: 70svh; display: grid; place-content: center; text-align: center; padding: 3rem 1.5rem; }
+  .outro h2 { font-size: clamp(2rem, 6vw, 5rem); max-width: 16ch; margin: 0 auto; }
+  .outro small { display: block; margin-top: 2rem; opacity: .7; }
+
+  /* Reduced-motion / small screens: plain stacked layout, no pinning */
+  .static .route { height: auto; grid-template-columns: 1fr; padding-block: 4rem; }
+  .static .stages { height: auto; display: grid; gap: 2rem; }
+  .static .stage { position: static; visibility: visible; }
+  .static .hx { height: auto; padding: 4rem 0; }
+  .static .hx-track { flex-direction: column; }
+  .static .panel { flex-basis: auto; }
+</style>
+</head>
+<body>
+
+<section class="intro">
+  <h1>Travessia do Espinhaço</h1>
+  <p>Quatro etapas, de vale a cume. Role para caminhar pelo roteiro.</p>
+  <div class="hint"><i></i> role</div>
+</section>
+
+<section class="route" aria-label="Mapa da rota">
+  <div>
+    <div class="stages">
+      <article class="stage"><h2>Vale</h2><p>A trilha começa à beira d'água, entre árvores altas e pedra molhada.</p></article>
+      <article class="stage"><h2>Campos rupestres</h2><p>A vegetação baixa abre o horizonte. O vento passa a ditar o ritmo.</p></article>
+      <article class="stage"><h2>Cânion</h2><p>Paredões de quartzito estreitam o caminho; a sombra dura até o meio-dia.</p></article>
+      <article class="stage"><h2>Cume</h2><p>Última subida. Do alto, toda a rota cabe numa só vista.</p></article>
+    </div>
+    <p class="altimeter">Altitude <b id="alt">680</b> m</p>
+  </div>
+
+  <svg class="map" viewBox="0 0 1000 560" role="img" aria-label="Linha da rota subindo da esquerda para a direita">
+    <path id="route-base" class="base" d="M40 480 C 200 470, 220 300, 360 320 S 520 470, 640 380 S 780 160, 960 90"/>
+    <path id="route-draw" class="draw" d="M40 480 C 200 470, 220 300, 360 320 S 520 470, 640 380 S 780 160, 960 90"/>
+    <circle id="dot" class="dot" r="12" cx="0" cy="0"/>
+  </svg>
+</section>
+
+<section class="hx" aria-label="Etapas em detalhe">
+  <div class="hx-track">
+    <article class="panel"><div class="panel-art a1"><i></i></div><h3>Etapa 1: o vale ao amanhecer</h3></article>
+    <article class="panel"><div class="panel-art a2"><i></i></div><h3>Etapa 2: campo aberto, céu inteiro</h3></article>
+    <article class="panel"><div class="panel-art a3"><i></i></div><h3>Etapa 3: o cânion e seus degraus</h3></article>
+    <article class="panel"><div class="panel-art a4"><i></i></div><h3>Etapa 4: cume, fim de tarde</h3></article>
+  </div>
+</section>
+
+<section class="outro">
+  <h2>Pronto para a primeira etapa?</h2>
+  <small>Roteiro fictício para demonstração de animação com GSAP.</small>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/MotionPathPlugin.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
+
+  const stages = gsap.utils.toArray(".stage");
+  const altEl = document.getElementById("alt");
+  const fmt = (n) => Math.round(n).toLocaleString("pt-BR");
+
+  const mm = gsap.matchMedia();
+
+  // ---------- Full motion ----------
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // Intro: the hint line breathes (ambient, tiny)
+    gsap.fromTo(".hint i", { scaleX: 0.3 }, { scaleX: 1, duration: 1.6, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+    // Pinned route: ONE scrubbed timeline drives line, dot, captions and altitude
+    const alt = { v: 680 };
+    const LEN = 4;                                   // timeline length in "beats"; each stage = 1 beat
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: ".route", start: "top top", end: () => "+=" + window.innerHeight * 3.5,
+        scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      },
+    });
+
+    tl.fromTo("#route-draw", { drawSVG: "0%" }, { drawSVG: "100%", duration: LEN }, 0)
+      .to("#dot", { motionPath: { path: "#route-base", align: "#route-base", alignOrigin: [0.5, 0.5] }, duration: LEN }, 0)
+      .to(alt, { v: 1420, duration: LEN, onUpdate: () => (altEl.textContent = fmt(alt.v)) }, 0);
+
+    // Captions: in at the start of each beat, out near the end (last one stays)
+    stages.forEach((el, i) => {
+      tl.fromTo(el, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, i + 0.05);
+      if (i < stages.length - 1) tl.to(el, { autoAlpha: 0, y: -30, duration: 0.25, ease: "power2.in" }, i + 0.72);
+    });
+  });
+
+  // ---------- Horizontal section: desktop + motion only ----------
+  mm.add("(min-width: 801px) and (prefers-reduced-motion: no-preference)", () => {
+    const track = document.querySelector(".hx-track");
+    const dist = () => track.scrollWidth - window.innerWidth;
+
+    const scrollTween = gsap.to(track, {
+      x: () => -dist(), ease: "none",
+      scrollTrigger: { trigger: ".hx", pin: true, scrub: 1, end: () => "+=" + dist(), invalidateOnRefresh: true },
+    });
+
+    // Inner art drifts against the travel direction: depth without extra layers
+    gsap.utils.toArray(".panel-art i").forEach((art) => {
+      gsap.fromTo(art, { xPercent: -6 }, {
+        xPercent: 6, ease: "none",
+        scrollTrigger: { trigger: art.closest(".panel"), containerAnimation: scrollTween, start: "left right", end: "right left", scrub: true },
+      });
+    });
+  });
+
+  // ---------- Reduced motion or narrow screens: static layout ----------
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    document.documentElement.classList.add("static");
+    gsap.set("#route-draw", { drawSVG: "100%" });
+    gsap.set("#dot", { motionPath: { path: "#route-base", align: "#route-base", alignOrigin: [0.5, 0.5], start: 1, end: 1 } });
+    altEl.textContent = fmt(1420);
+    return () => document.documentElement.classList.remove("static");
+  });
+
+  mm.add("(max-width: 800px) and (prefers-reduced-motion: no-preference)", () => {
+    // Keep the pinned route; just stack the panels vertically
+    document.querySelector(".hx").classList.add("stack");
+    gsap.utils.toArray(".panel").forEach((p) => {
+      gsap.from(p, { y: 50, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: p, start: "top 88%", once: true } });
+    });
+    return () => document.querySelector(".hx").classList.remove("stack");
+  });
+
+  // Layout depends on fonts: recompute trigger positions once they load
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+</script>
+<style>
+  /* Mobile stacked panels (added by script via .stack) */
+  .hx.stack { height: auto; padding: 4rem 0; }
+  .hx.stack .hx-track { flex-direction: column; padding: 0 6vw; }
+  .hx.stack .panel { flex-basis: auto; }
+</style>
+</body>
+</html>

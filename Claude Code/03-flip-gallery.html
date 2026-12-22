@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banco de sementes crioulas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF0F3; --ink: #1B1F2A; --line: #C9CED8;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Hanken Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--body); padding: clamp(1.25rem, 4vw, 3rem); }
+  h1 { font: 800 clamp(2.2rem, 6vw, 4.5rem)/1 var(--display); letter-spacing: -0.03em; }
+  .lead { max-width: 52ch; margin: 1rem 0 2rem; color: #4A5163; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .group { display: flex; gap: .5rem; flex-wrap: wrap; }
+  button { font: 500 .95rem var(--body); padding: .55rem 1rem; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  button:focus-visible { outline: 3px solid #3B5BFF; outline-offset: 2px; }
+
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+  .tile { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; display: grid; grid-template-rows: 150px auto; }
+  .tile .swatch { background: var(--c); }
+  .tile .meta { padding: .8rem 1rem 1rem; }
+  .tile h2 { font: 800 1.2rem var(--display); letter-spacing: -0.01em; }
+  .tile p { font-size: .9rem; color: #4A5163; }
+  .tile .more { display: none; margin-top: .6rem; font-size: .9rem; }
+  .tile.is-open { grid-column: span 2; grid-row: span 2; grid-template-rows: 1fr auto; }
+  .tile.is-open .more { display: block; }
+  .tile.is-hidden { display: none; }
+  .tile:focus-visible { outline: 3px solid #3B5BFF; outline-offset: 2px; }
+
+  /* List layout */
+  .grid.is-list { grid-template-columns: 1fr; gap: .5rem; }
+  .is-list .tile { grid-template-rows: none; grid-template-columns: 90px 1fr; }
+  .is-list .tile.is-open { grid-column: auto; grid-row: auto; grid-template-columns: 90px 1fr; }
+  .is-list .tile .swatch { min-height: 64px; }
+</style>
+</head>
+<body>
+
+<h1>Banco de sementes crioulas</h1>
+<p class="lead">Filtre por tipo, alterne entre grade e lista, ou abra um cartão. Cada mudança de layout é animada pelo plugin Flip.</p>
+
+<div class="controls">
+  <div class="group" role="group" aria-label="Filtrar por tipo" id="filters">
+    <button aria-pressed="true" data-filter="all">Todas</button>
+    <button aria-pressed="false" data-filter="graos">Grãos</button>
+    <button aria-pressed="false" data-filter="raizes">Raízes</button>
+    <button aria-pressed="false" data-filter="frutos">Frutos</button>
+  </div>
+  <div class="group" role="group" aria-label="Layout" id="layout">
+    <button aria-pressed="true" data-layout="grid">Grade</button>
+    <button aria-pressed="false" data-layout="list">Lista</button>
+  </div>
+</div>
+
+<ul class="grid" id="grid">
+  <li class="tile" data-cat="graos" tabindex="0" style="--c:#E9B949"><div class="swatch"></div><div class="meta"><h2>Milho-pipoca</h2><p>Grãos</p><p class="more">Estoura bem, cresce em solo pobre e guarda-se por até dois anos em pote fechado.</p></div></li>
+  <li class="tile" data-cat="graos" tabindex="0" style="--c:#7A2E3A"><div class="swatch"></div><div class="meta"><h2>Feijão-andu</h2><p>Grãos</p><p class="more">Arbusto resistente à seca, floresce em meio ao inverno seco.</p></div></li>
+  <li class="tile" data-cat="frutos" tabindex="0" style="--c:#D9732B"><div class="swatch"></div><div class="meta"><h2>Abóbora-seca</h2><p>Frutos</p><p class="more">Casca grossa que dura meses sem geladeira; sementes torradas rendem petisco.</p></div></li>
+  <li class="tile" data-cat="frutos" tabindex="0" style="--c:#5E8C4A"><div class="swatch"></div><div class="meta"><h2>Quiabo-de-metro</h2><p>Frutos</p><p class="more">Cresce rápido no calor; colhido jovem fica macio.</p></div></li>
+  <li class="tile" data-cat="raizes" tabindex="0" style="--c:#D8CDB4"><div class="swatch"></div><div class="meta"><h2>Mandioca-mansa</h2><p>Raízes</p><p class="more">Propaga-se por estacas, não por sementes; cada pedaço de caule vira uma nova planta.</p></div></li>
+  <li class="tile" data-cat="graos" tabindex="0" style="--c:#CFC9A8"><div class="swatch"></div><div class="meta"><h2>Arroz-vermelho</h2><p>Grãos</p><p class="more">Variedade de sequeiro, com farelo avermelhado e sabor intenso.</p></div></li>
+  <li class="tile" data-cat="graos" tabindex="0" style="--c:#8FA66B"><div class="swatch"></div><div class="meta"><h2>Fava-branca</h2><p>Grãos</p><p class="more">Fixa nitrogênio e melhora o solo para a próxima safra.</p></div></li>
+  <li class="tile" data-cat="raizes" tabindex="0" style="--c:#B88A5A"><div class="swatch"></div><div class="meta"><h2>Amendoim-rasteiro</h2><p>Raízes</p><p class="more">Flores afundam no solo e formam as vagens sob a terra.</p></div></li>
+</ul>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js"></script>
+<script>
+  gsap.registerPlugin(Flip);
+
+  const grid = document.getElementById("grid");
+  const tiles = gsap.utils.toArray(".tile");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Single place to tune the feel; zero duration for reduced motion keeps behavior, drops movement
+  const FLIP = { duration: reduce ? 0 : 0.7, ease: "power3.inOut", stagger: reduce ? 0 : 0.03 };
+
+  // Generic helper: record state, mutate DOM, animate. Every interaction below reuses it.
+  function animateLayout(mutate) {
+    const state = Flip.getState(tiles);             // 1. snapshot positions/sizes
+    mutate();                                       // 2. change classes/DOM
+    Flip.from(state, {                              // 3. animate from old to new
+      duration: FLIP.duration, ease: FLIP.ease, stagger: FLIP.stagger,
+      absolute: true,                               // keeps items out of flow while animating
+      onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: FLIP.duration * 0.7, delay: FLIP.duration * 0.3 }),
+      onLeave: (els) => gsap.to(els, { autoAlpha: 0, scale: 0.85, duration: FLIP.duration * 0.5 }),
+    });
+  }
+
+  function setPressed(group, active) {
+    group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === active)));
+  }
+
+  // Filter
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    setPressed(e.currentTarget, btn);
+    const f = btn.dataset.filter;
+    animateLayout(() => tiles.forEach((t) => {
+      t.classList.toggle("is-hidden", f !== "all" && t.dataset.cat !== f);
+      t.classList.remove("is-open");
+    }));
+  });
+
+  // Grid / list
+  document.getElementById("layout").addEventListener("click", (e) => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    setPressed(e.currentTarget, btn);
+    animateLayout(() => grid.classList.toggle("is-list", btn.dataset.layout === "list"));
+  });
+
+  // Open / close a card (one open at a time)
+  function toggleTile(tile) {
+    animateLayout(() => {
+      const willOpen = !tile.classList.contains("is-open");
+      tiles.forEach((t) => t.classList.remove("is-open"));
+      tile.classList.toggle("is-open", willOpen);
+    });
+  }
+  tiles.forEach((t) => {
+    t.addEventListener("click", () => toggleTile(t));
+    t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTile(t); } });
+  });
+</script>
+</body>
+</html>
